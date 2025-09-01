@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto | Vivir con Diabetes</title>
+  <link rel="preload" href="CSS/style.css" as="style">
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="icon" href="img/chica.png" type="image/png">
+  <meta name="description" content="Canales de contacto y formulario para consultas relacionadas con Vivir con Diabetes.">
+  <style>
+    .form-grid{display:grid;gap:.8rem;grid-template-columns:1fr}
+    .form-row{display:grid;gap:.35rem}
+    .form-row input,.form-row textarea{width:100%;padding:.6rem .7rem;border:1px solid #d1d5db;border-radius:10px}
+    .form-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}
+    .small{font-size:.9rem;color:#6b7280}
+    #form-errors{margin:.25rem 0;color:#b91c1c}
+  </style>
+</head>
+<body>
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <header>
+    <nav aria-label="Principal">
+      <ul class="nav">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="que-es-la-diabetes.html">Información</a></li>
+        <li><a href="alimentacion.html">Alimentación</a></li>
+        <li><a href="actividad.html">Actividad</a></li>
+        <li><a href="recursos.html">Recursos</a></li>
+        <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="page-header contained" aria-labelledby="titulo">
+      <nav class="breadcrumbs" aria-label="breadcrumb">
+        <a href="index.html">Inicio</a> <span aria-hidden="true">›</span>
+        <span>Contacto</span>
+      </nav>
+      <h1 id="titulo">Contacto</h1>
+      <p class="lead">Escribinos tu consulta o sugerencia. Te responderemos a la brevedad.</p>
+    </section>
+
+    <div class="contained grid-2">
+      <article class="content">
+        <h2 class="h3">Formulario</h2>
+
+        <form class="form-grid" id="contact-form" action="https://formspree.io/f/REEMPLAZAR_ID" method="POST" novalidate>
+          <div id="form-errors" role="alert" aria-live="polite"></div>
+
+          <div class="form-row">
+            <label for="nombre">Nombre y apellido *</label>
+            <input type="text" id="nombre" name="nombre" required autocomplete="name">
+          </div>
+
+          <div class="form-row">
+            <label for="email">Correo electrónico *</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+
+          <div class="form-row">
+            <label for="telefono">Teléfono (opcional)</label>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel">
+          </div>
+
+          <div class="form-row">
+            <label for="motivo">Motivo *</label>
+            <input type="text" id="motivo" name="motivo" required>
+          </div>
+
+          <div class="form-row">
+            <label for="mensaje">Mensaje *</label>
+            <textarea id="mensaje" name="mensaje" rows="6" required></textarea>
+          </div>
+
+          <!-- Honeypot -->
+          <div style="display:none;">
+            <label for="empresa">Empresa</label>
+            <input type="text" id="empresa" name="empresa" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Enviar</button>
+            <a class="btn" href="mailto:tu-correo@ejemplo.com?subject=Contacto%20Vivir%20con%20Diabetes">Enviar por correo</a>
+          </div>
+          <p class="small">Los campos marcados con * son obligatorios.</p>
+        </form>
+
+        <section class="card" aria-labelledby="h-otros">
+          <h2 id="h-otros">Otros canales</h2>
+          <ul>
+            <li><strong>Email:</strong> <a href="mailto:tu-correo@ejemplo.com">tu-correo@ejemplo.com</a></li>
+            <li><strong>WhatsApp:</strong> <a href="https://wa.me/5490000000000">+54 9 00 0000-0000</a></li>
+          </ul>
+          <p class="small">No compartas datos médicos sensibles por este medio.</p>
+        </section>
+      </article>
+
+      <aside class="sidebar">
+        <section class="card" aria-labelledby="h-horarios">
+          <h2 id="h-horarios" class="h3">Horarios de respuesta</h2>
+          <p>Lunes a Viernes, 9 a 18 h (GMT-3).</p>
+          <p class="small">Si escribís fuera de horario, respondemos el siguiente día hábil.</p>
+        </section>
+
+        <section class="card" aria-labelledby="h-ubic">
+          <h2 id="h-ubic" class="h3">Ubicación</h2>
+          <p>Santa Fe, Argentina</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="contained footer-inner">
+      <p>© <span id="anio"></span> Vivir con Diabetes — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="JS/script.js" defer></script>
+  <script>
+    document.getElementById('anio').textContent = new Date().getFullYear();
+
+    // Validación mínima accesible
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+      const errors = [];
+      const nombre = document.getElementById('nombre');
+      const email = document.getElementById('email');
+      const motivo = document.getElementById('motivo');
+      const mensaje = document.getElementById('mensaje');
+      const out = document.getElementById('form-errors');
+
+      if (!nombre.value.trim()) errors.push("Completá tu nombre.");
+      if (!email.value.trim()) errors.push("Completá tu correo.");
+      if (!motivo.value.trim()) errors.push("Completá el motivo.");
+      if (!mensaje.value.trim()) errors.push("Escribí tu mensaje.");
+
+      if (errors.length){
+        e.preventDefault();
+        out.textContent = errors.join(" ");
+        (nombre.value ? (email.value ? (motivo.value ? mensaje : motivo) : email) : nombre).focus();
+      } else {
+        out.textContent = "";
+      }
+    });
+  </script>
+</body>
+</html>

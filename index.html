@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vivir con Diabetes</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <!-- Skip link accesible -->
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <header>
+    <nav>
+      <ul class="menu" id="menu">
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="que-es-la-diabetes.html">¿Qué es la Diabetes?</a></li>
+        <li><a href="alimentacion.html">Alimentación</a></li>
+        <li><a href="actividad.html">Actividad Física</a></li>
+        <li><a href="recursos.html">Recursos</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ÚNICO main -->
+  <main id="contenido" tabindex="-1">
+    <!-- Hero (la imagen la pone el CSS en ::before) -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Vivir con Diabetes</h1>
+        <p>Información, apoyo y comunidad para una vida saludable</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Vivir con Diabetes - Todos los derechos reservados</p>
+  </footer>
+
+  <script src="JS/script.js" defer></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

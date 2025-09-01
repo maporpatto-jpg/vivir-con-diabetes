@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recursos | Vivir con Diabetes</title>
+  <link rel="preload" href="CSS/style.css" as="style">
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="icon" href="img/chica.png" type="image/png">
+  <meta name="description" content="Recursos prácticos para vivir mejor con diabetes: enlaces útiles, guías y recetas saludables.">
+</head>
+<body>
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <header>
+    <nav aria-label="Principal">
+      <ul class="nav">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="que-es-la-diabetes.html">Información</a></li>
+        <li><a href="alimentacion.html">Alimentación</a></li>
+        <li><a href="actividad.html">Actividad</a></li>
+        <li><a href="recursos.html" aria-current="page">Recursos</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="page-header contained">
+      <nav class="breadcrumbs" aria-label="breadcrumb">
+        <a href="index.html">Inicio</a> <span aria-hidden="true">›</span>
+        <span>Recursos</span>
+      </nav>
+      <h1>Recursos</h1>
+      <p class="lead">Materiales de apoyo, guías y ejemplos prácticos para acompañar tu día a día con diabetes.</p>
+    </section>
+
+    <div class="contained grid-2">
+      <article class="content">
+        <h2 class="h3">Contenido principal</h2>
+
+        <section class="card">
+          <h2>Recetas saludables</h2>
+          <p>Ideas de desayunos, almuerzos, meriendas y cenas equilibradas. Vamos a ir sumando con el tiempo.</p>
+          <a href="recetas.html" class="btn primary">Ver recetas →</a>
+        </section>
+
+        <section class="card">
+          <h2>Guías y herramientas</h2>
+          <ul>
+            <li><a href="#">Guía básica de conteo de carbohidratos (PDF)</a></li>
+            <li><a href="#">Ejemplo de registro diario de glucemia</a></li>
+            <li><a href="#">Lista de compras saludables</a></li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Enlaces útiles</h2>
+          <ul>
+            <li><a href="https://www.who.int/es">OMS — Organización Mundial de la Salud</a></li>
+            <li><a href="https://www.fad.org.ar">Fundación Argentina de Diabetes</a></li>
+            <li><a href="https://www.diabetes.org">American Diabetes Association</a></li>
+          </ul>
+        </section>
+
+        <nav class="pager" aria-label="Paginación del contenido">
+          <a class="btn" href="actividad.html">← Volver a Actividad</a>
+          <a class="btn primary" href="contacto.html">Ir a Contacto →</a>
+        </nav>
+      </article>
+
+      <aside class="sidebar">
+        <section class="tip card">
+          <h2 class="h3">Tip rápido</h2>
+          <p>Guardá las guías en tu celular para tenerlas siempre a mano.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="contained footer-inner">
+      <p>© <span id="anio"></span> Vivir con Diabetes — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="JS/script.js" defer></script>
+  <script>
+    document.getElementById('anio').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
